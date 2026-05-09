@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festa della Mamma - 2026</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: white;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .pink-area {
+        width: 100%;
+        max-width: 650px;
+        background: #ffeef4;
+        border-radius: 20px;
+        padding: 20px;
+        padding-bottom: 20px;
+        text-align: center;
+        transition: padding-bottom 0.5s ease;
+        overflow: hidden;
+    }
+
+    .pink-area.expanded {
+        padding-bottom: 60px;
+    }
+
+    h1 {
+        color: #d45b8c;
+        margin-bottom: 5px;
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        color: #555;
+        font-size: 1rem;
+        margin-bottom: 15px;
+    }
+
+    .envelope-wrapper {
+        position: relative;
+        width: 260px;
+        margin: 0 auto;
+        cursor: pointer;
+        transition: height 0.5s ease;
+        overflow: hidden;
+        height: 180px;
+    }
+
+    .envelope-wrapper.compact {
+        height: 0;
+    }
+
+    .envelope {
+        width: 100%;
+        height: 100%;
+        background: #ffb3cf;
+        border-radius: 12px;
+        position: relative;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        overflow: hidden;
+        z-index: 5;
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60%;
+        background: #ffd6e6;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: transform 0.6s ease;
+        z-index: 10;
+    }
+
+    .flap.open {
+        transform: rotateX(180deg);
+    }
+
+    .heart {
+        position: absolute;
+        top: 65px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 32px;
+        color: #d45b8c;
+        opacity: 1;
+        transition: opacity 0.4s ease;
+        z-index: 11;
+    }
+
+    .heart.hide {
+        opacity: 0;
+    }
+
+    .letter {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        opacity: 0;
+        transition: all 0.8s ease;
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    .letter.open {
+        top: 110%;
+        opacity: 1;
+    }
+
+    .letter.close {
+        top: 100%;
+        opacity: 0;
+    }
+
+    #hint {
+        margin-top: 12px;
+        font-size: 0.9rem;
+        color: #777;
+        opacity: 0;
+        display: none;
+        transition: opacity 0.4s ease;
+    }
+
+    #hint.show {
+        display: block;
+        opacity: 1;
+    }
+
+    .letter-content {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s ease;
+        margin-top: 25px;
+        text-align: justify;
+        font-size: 1.05rem;
+        color: #444;
+        line-height: 1.7;
+    }
+
+    .letter-content.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .grazie {
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin: 15px 0;
+    }
+
+    .close-btn {
+        display: none;
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #d45b8c;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .close-btn.show {
+        display: inline-block;
+    }
+
+    .footer {
+        margin-top: 25px;
+        font-size: 0.9rem;
+        color: #999;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="pink-area" id="pinkArea">
+
+    <h1>Festa della Mamma 2026</h1>
+    <div class="subtitle">Per la mia mamma, con amore</div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" id="envelope">
+            <div class="flap" id="flap"></div>
+            <div class="heart" id="heart">❤</div>
+        </div>
+
+        <div class="letter" id="letter"></div>
+    </div>
+
+    <div id="hint">Se la vuoi rivedere, riclicca la busta</div>
+    <div class="footer">Designed by L.C.</div>
+
+    <div class="letter-content" id="letterContent">
+
+        <strong>Mamma,</strong><br><br>
+
+        Oggi è la tua festa e voglio dirti una cosa:<br>
+
+        <div class="grazie">GRAZIE</div>
+
+        Grazie per tutto quello che fai ogni giorno.<br>
+        Grazie per quando mi ascolti, per quando mi aiuti, per quando ci sei anche se sei stanca.<br>
+        Grazie per il tuo modo di voler bene, che fa sentire al sicuro.<br><br>
+
+        
+        E grazie anche per tutte le piccole cose che fai senza che nessuno te lo chieda.<br>
+        Per come ti preoccupi sempre, anche quando dici di no.<br>
+        Perché il tuo modo di voler bene è fatto di gesti che non passano mai inosservati.
+        <br><br>
+
+        Vorrei che questo 2026 ti portasse più serenità, più sorrisi e un po’ di tempo solo per te.<br>
+        Te lo meriti davvero.<br><br>
+
+        Ti voglio bene, mamma.<br>
+
+        <div style="text-align:center; font-weight:bold; margin-top:10px;">
+            Buona Festa della Mamma.
+        </div>
+
+    </div>
+
+    <button class="close-btn" id="closeBtn">📨 Riporta la lettera nella busta</button>
+
+    <div class="footer">Designed by L.C.</div>
+
+</div>
+
+<script>
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const flap = document.getElementById("flap");
+    const heart = document.getElementById("heart");
+    const letter = document.getElementById("letter");
+    const letterContent = document.getElementById("letterContent");
+    const closeBtn = document.getElementById("closeBtn");
+    const hint = document.getElementById("hint");
+    const pinkArea = document.getElementById("pinkArea");
+
+    let opened = false;
+
+    envelopeWrapper.addEventListener("click", () => {
+        if (opened) return;
+
+        hint.classList.remove("show");
+
+        heart.classList.add("hide");
+        flap.classList.add("open");
+
+        setTimeout(() => {
+            letter.classList.add("open");
+        }, 300);
+
+        setTimeout(() => {
+            envelopeWrapper.classList.add("compact");
+            pinkArea.classList.add("expanded");
+        }, 1200);
+
+        setTimeout(() => {
+            letterContent.classList.add("show");
+            closeBtn.classList.add("show");
+        }, 1300);
+
+        opened = true;
+    });
+
+    closeBtn.addEventListener("click", () => {
+        letterContent.classList.remove("show");
+        closeBtn.classList.remove("show");
+
+        setTimeout(() => {
+            envelopeWrapper.classList.remove("compact");
+            pinkArea.classList.remove("expanded");
+        }, 200);
+
+        setTimeout(() => {
+            letter.classList.remove("open");
+            letter.classList.add("close");
+        }, 500);
+
+        setTimeout(() => {
+            flap.classList.remove("open");
+            heart.classList.remove("hide");
+        }, 1100);
+
+        setTimeout(() => {
+            letter.classList.remove("close");
+            hint.classList.add("show");
+            opened = false;
+        }, 1500);
+    });
+</script>
+
+</body>
+</html>
