@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festa della Mamma - 2026</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;
+    background:linear-gradient(135deg,#fff5f9 0%,#ffebf0 100%);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+    padding:20px;
+}
+
+.pink-area{
+    width:100%;
+    max-width:650px;
+    background:#ffeef4;
+    border-radius:20px;
+    padding:40px 20px;
+    text-align:center;
+    transition:padding .5s ease;
+    box-shadow:0 10px 40px rgba(212,91,140,.15);
+}
+
+.pink-area.expanded{
+    padding-bottom:80px;
+}
+
+h1{
+    color:#d45b8c;
+    margin-bottom:8px;
+    font-size:clamp(1.5rem,5vw,2.2rem);
+    font-weight:600;
+}
+
+.subtitle{
+    color:#888;
+    font-size:clamp(.9rem,3vw,1.1rem);
+    margin-bottom:30px;
+    font-weight:300;
+}
+
+.envelope-wrapper{
+    position:relative;
+    width:100%;
+    max-width:280px;
+    margin:0 auto 30px;
+    cursor:pointer;
+    transition:all .5s ease;
+    overflow:visible;
+    height:200px;
+}
+
+.envelope-wrapper.compact{
+    height:0;
+    opacity:0;
+    margin-bottom:0;
+    pointer-events:none;
+}
+
+.envelope{
+    width:100%;
+    height:200px;
+    background:linear-gradient(135deg,#ffb3cf 0%,#ffa8c6 100%);
+    border-radius:15px;
+    position:relative;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+    overflow:hidden;
+    z-index:5;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:55%;
+    background:linear-gradient(135deg,#ffd6e6 0%,#ffccdd 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:
+        transform .6s cubic-bezier(.68,-0.55,.265,1.55),
+        opacity .6s ease;
+    z-index:10;
+}
+
+.flap.open{
+    transform:rotateX(180deg);
+    opacity:0;
+}
+
+.heart{
+    position:absolute;
+    top:75px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:40px;
+    z-index:11;
+    animation:heartBeat 1.5s ease-in-out infinite;
+    transition:opacity .4s ease;
+}
+
+.heart.hide{
+    opacity:0;
+    animation:none;
+}
+
+@keyframes heartBeat{
+    0%,100%{
+        transform:translateX(-50%) scale(1);
+    }
+
+    50%{
+        transform:translateX(-50%) scale(1.1);
+    }
+}
+
+.letter{
+    display:none;
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%) scale(.95);
+    width:90%;
+    max-width:500px;
+    background:transparent;
+    border-radius:12px;
+    padding:0;
+    box-shadow:none;
+    opacity:0;
+    transition:all .8s cubic-bezier(.34,1.56,.64,1);
+    z-index:1;
+    pointer-events:none;
+}
+
+.letter.open{
+    top:20px;
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+    pointer-events:auto;
+}
+
+.letter.close{
+    top:20px;
+    opacity:0;
+    transform:translateX(-50%) scale(.95);
+}
+
+#hint{
+    margin-top:15px;
+    font-size:.95rem;
+    color:#aaa;
+    opacity:0;
+    display:none;
+    transition:opacity .4s ease;
+    font-style:italic;
+}
+
+#hint.show{
+    display:block;
+    opacity:1;
+}
+
+.letter-content{
+    opacity:0;
+    transform:translateY(15px);
+    transition:all .7s ease;
+    text-align:justify;
+    font-size:clamp(1rem,2vw,1.1rem);
+    color:#555;
+    line-height:1.8;
+    word-spacing:.02em;
+    display:none;
+    pointer-events:none;
+}
+
+.letter-content.show{
+    opacity:1;
+    transform:translateY(0);
+    display:block;
+    pointer-events:auto;
+}
+
+.letter-content strong{
+    color:#d45b8c;
+    font-size:1.15em;
+}
+
+.grazie{
+    text-align:center;
+    font-weight:700;
+    font-size:1.3rem;
+    margin:20px 0;
+    letter-spacing:2px;
+    color:#d45b8c;
+}
+
+.letter-closing{
+    text-align:center;
+    font-weight:600;
+    margin-top:20px;
+    color:#d45b8c;
+}
+
+.close-btn{
+    display:none;
+    margin-top:25px;
+    padding:12px 24px;
+    background:#d45b8c;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:500;
+    transition:all .3s ease;
+    box-shadow:0 4px 12px rgba(212,91,140,.3);
+}
+
+.close-btn:hover{
+    background:#c14777;
+    transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(212,91,140,.4);
+}
+
+.close-btn.show{
+    display:inline-block;
+}
+
+.footer{
+    margin-top:30px;
+    font-size:.85rem;
+    color:#bbb;
+    text-align:center;
+    font-weight:500;
+}
+
+@media (max-width:500px){
+
+    .pink-area{
+        padding:30px 15px;
+        border-radius:15px;
+    }
+
+    .envelope-wrapper{
+        max-width:240px;
+        height:170px;
+    }
+
+    .envelope{
+        height:170px;
+    }
+
+    .heart{
+        top:60px;
+        font-size:36px;
+    }
+
+    .letter-content{
+        font-size:1rem;
+        line-height:1.7;
+    }
+
+    .grazie{
+        font-size:1.15rem;
+        margin:15px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="pink-area" id="pinkArea">
+
+    <h1>💌 Festa della Mamma 2026</h1>
+    <div class="subtitle">Per la mia mamma, con amore</div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+
+        <div class="envelope">
+            <div class="flap" id="flap"></div>
+            <div class="heart" id="heart">❤️</div>
+        </div>
+
+        <div class="letter" id="letter"></div>
+
+    </div>
+
+    <div id="hint">Clicca la busta per aprirla</div>
+
+    <div class="letter-content" id="letterContent">
+
+        <strong>A te, mamma</strong><br><br>
+
+        Mamma,<br><br>
+
+        Oggi è il tuo giorno e voglio dirti grazie.<br>
+        Non per cortesia, ma perché davvero<br>
+        meriti di sentirlo.<br><br>
+
+        <div class="grazie">GRAZIE</div>
+
+        Per ogni ascolto, ogni aiuto,<br>
+        ogni volta che sei rimasta anche quando eri stanca.<br><br>
+
+        Per il tuo amore fatto di gesti piccoli<br>
+        che però cambiano tutto.<br><br>
+
+        Per come ti preoccupi<br>
+        senza che nessuno te lo chieda.<br><br>
+
+        Per come saprai sempre<br>
+        come farmi sentire al sicuro.<br><br>
+
+        Ti voglio bene oggi e ogni giorno.<br><br>
+
+        E spero che il 2026 ti regali serenità,<br>
+        tanti sorrisi e tempo per te stessa.<br><br>
+
+        <div class="letter-closing">
+            Con amore, Lorenzo
+        </div>
+
+    </div>
+
+    <button class="close-btn" id="closeBtn">
+        📨 Riporta la lettera nella busta
+    </button>
+
+    <div class="footer">Designed by L.C.</div>
+
+</div>
+
+<script>
+const envelopeWrapper=document.getElementById("envelopeWrapper");
+const flap=document.getElementById("flap");
+const heart=document.getElementById("heart");
+const letter=document.getElementById("letter");
+const letterContent=document.getElementById("letterContent");
+const closeBtn=document.getElementById("closeBtn");
+const hint=document.getElementById("hint");
+const pinkArea=document.getElementById("pinkArea");
+
+let opened=false;
+
+envelopeWrapper.addEventListener("click",()=>{
+
+    if(opened) return;
+
+    hint.classList.remove("show");
+
+    heart.classList.add("hide");
+    flap.classList.add("open");
+
+    setTimeout(()=>{
+
+        envelopeWrapper.classList.add("compact");
+        pinkArea.classList.add("expanded");
+
+    },500);
+
+    setTimeout(()=>{
+
+        letter.style.display="block";
+        letter.classList.add("open");
+
+    },650);
+
+    setTimeout(()=>{
+
+        letterContent.classList.add("show");
+        closeBtn.classList.add("show");
+
+    },900);
+
+    opened=true;
+});
+
+closeBtn.addEventListener("click",(e)=>{
+
+    e.stopPropagation();
+
+    letterContent.classList.remove("show");
+    closeBtn.classList.remove("show");
+
+    setTimeout(()=>{
+
+        letter.classList.remove("open");
+        letter.classList.add("close");
+
+    },100);
+
+    setTimeout(()=>{
+
+        letter.style.display="none";
+
+        envelopeWrapper.classList.remove("compact");
+        pinkArea.classList.remove("expanded");
+
+    },700);
+
+    setTimeout(()=>{
+
+        flap.classList.remove("open");
+        heart.classList.remove("hide");
+
+    },900);
+
+    setTimeout(()=>{
+
+        letter.classList.remove("close");
+        hint.classList.add("show");
+        opened=false;
+
+    },1300);
+});
+</script>
+
+</body>
+</html>
